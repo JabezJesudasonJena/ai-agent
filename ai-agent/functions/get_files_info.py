@@ -1,20 +1,23 @@
 import os
 
 def get_files_info(working_directory: str, directory: str = ".") -> str:
-    # Get abs pat eg: calc -> C:\f\cs\proj\ai-agent\calculator
-    working_dir_abs = os.path.abspath(working_directory)
-
-    target_dir = os.path.normpath(os.path.join(working_dir_abs, directory))
+    abs_working_dir = os.path.abspath(working_directory)
+    abs_directory = os.path.abspath(os.path.join(abs_working_dir, directory))
 
     try:
-        valid_target_dir = os.path.commonpath([working_dir_abs, target_dir]) == working_dir_abs
-        if not valid_target_dir:
-            print(f'Error: Cannot list "{directory}" as it is outside the permitted working directory')
-        # add an if statement to if the target_dir is a directory
-        if not os.path.isdir(target_dir):
-            print(f'Error: "{directory}" is not a directory')
-        print(f'Success: "{directory}" is within the working directory')
-    except Exception as e:
-        return f"Error: {str(e)}"
+        if os.path.commonpath([abs_working_dir, abs_directory]) != abs_working_dir:
+            return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
+    except ValueError:
+        return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
 
-
+    if not os.path.isdir(abs_directory):
+        return f'Error: "{directory}" is not a valid directory'
+        
+    final_response = ""
+    contents = os.listdir(abs_directory)
+    for content in contents:
+        content_path = os.path.join(abs_directory, content)
+        is_dir = os.path.isdir(content_path)
+        size = os.path.getsize(content_path)
+        final_response += f'{content}: file_size={size}, is_dir={is_dir}\n'
+    return final_response
