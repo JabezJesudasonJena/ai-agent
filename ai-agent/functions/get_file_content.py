@@ -17,12 +17,11 @@ def get_file_content(working_directory: str, file_path: str) -> str:
     max_chars = 10000
 
     try: 
-        with open(file_path, 'r', encoding='utf-8') as file:
+        with open(abs_directory, 'r', encoding='utf-8') as file:
             content = file.read(max_chars)
-            if len(content) == max_chars:
+            if len(content) >= max_chars:
                 content += f'[...File "{file_path}" truncated at {max_chars} characters]'
-            else:
-                return content
+            return content
     except Exception as e:
         return f'Error: Unable to read file "{file_path}". Exception: {str(e)}'
     
