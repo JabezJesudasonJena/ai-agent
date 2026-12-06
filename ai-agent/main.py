@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 # Cli tools
 import argparse
-
+from prompts import system_prompt
 
 
 load_dotenv()
@@ -26,6 +26,10 @@ args = parser.parse_args()
 # user_prompt = "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
 
 messages = [
+    {
+        "role": "system",
+        "content": system_prompt
+    },
     {
         "role": "user", 
         "content": args.user_prompt
