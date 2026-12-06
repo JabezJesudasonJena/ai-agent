@@ -57,33 +57,40 @@ def main():
         }
     ]
 
+    # Note to dev:
+    # In testing make sure to record the no of iterations it is taking
+    # TODO: Add an prompt enhancer which will reduce the no of api ai calls reducning the udget
+    max_iters = 20
 
-
-    for _ in range(20):
+    for _ in range(max_iters):
         response = client.chat.completions.create(
             model="openrouter/free",
             messages=messages,
             tools=available_functions,
         )
 
-    if response is None:
-        print("response is malformed")
+        if response is None:
+            print("response is malformed")
+            return
 
 
-    if args.verbose:
-        print("User prompt:", args.user_prompt)
-        print("Prompt tokens:", response.usage.prompt_tokens)
-        print("Response tokens:", response.usage.completion_tokens)
+        if args.verbose:
+            print("User prompt:", args.user_prompt)
+            print("Prompt tokens:", response.usage.prompt_tokens)
+            print("Response tokens:", response.usage.completion_tokens)
 
-    # It grabs the output from the llm
-    message = response.choices[0].message
-
-    if message.tool_calls:
-        for tool_call in message.tool_calls:
-            result = call_function(tool_call, verbose=args.verbose)
-            print(result)
-    
-    else:
-        print(response.choices[0].message.content)
+        # It grabs the output from the llm
+        message = response.choices[0].message
+        messages.append(message)
+        
+        if message.tool_calls:
+            for tool_call in message.tool_calls:
+                result = call_function(tool_call, verbose=args.verbose)
+                # print(result)
+                messages.append(result)
+        
+        else:
+            print(response.choices[0].message.content)
+            return
 if __name__ == "__main__":
     main()
