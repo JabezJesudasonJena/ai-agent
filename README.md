@@ -1,4 +1,4 @@
-# pymind
+# Pymind
 
 **pymind** is a lightweight, tool-using CLI AI coding agent built with Python and the OpenAI SDK (routed through OpenRouter). Given a natural-language prompt, it autonomously inspects files, reads source code, executes Python scripts, and writes changes inside a sandboxed working directory until it reaches a final answer.
 
@@ -65,8 +65,8 @@
 
 1. **Clone the repository** and enter the project directory:
    ```bash
-   git clone <your-repo-url>
-   cd ai-agent
+   git clone https://github.com/jabezJesudasonJena/pymind
+   cd pymind
    ```
 
 2. **Install dependencies**:
